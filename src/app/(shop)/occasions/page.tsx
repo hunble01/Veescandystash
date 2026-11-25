@@ -17,7 +17,7 @@ export default async function OccasionsPage() {
     <>
       {/* Sprinkles across the top, thinning out down the page (Vee, 2026-11-05) */}
       <div className="relative">
-      <Sprinkles className="h-[30rem] sm:h-[34rem]" />
+      <Sprinkles className="h-full" />
       {/* Logo-style title (Vee, 2026-11-05) */}
       <section className="relative border-b-[3px] border-dashed border-ink/15">
         <Container className="py-8 text-center sm:py-10">
@@ -27,17 +27,23 @@ export default async function OccasionsPage() {
           </p>
         </Container>
       </section>
-      <Container className="relative py-12">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {/* The Holidays tile is left out here: the holiday band below covers it (Vee, 2026-10-27). */}
-          {occasions.filter((o) => o.slug !== "holidays").map((o, i) => (
-            <OccasionTile key={o.id} occasion={o} index={i} />
-          ))}
-        </div>
-      </Container>
       </div>
 
+      {/* Holidays first, then occasions (Vee, 2026-11-24). */}
       <HolidayBand collections={seasonalCollections} title="Holiday stashes." intro="We have themes planned for every holiday, ready for you to order. Tap a holiday to see them." />
+
+      <section aria-labelledby="occasions-title">
+        <Container className="pt-14 pb-4">
+          <h2 id="occasions-title" className="text-center text-[clamp(2.6rem,8vw,4.5rem)] leading-none">Occasion stashes.</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-lg font-medium text-ink-soft sm:text-xl">Birthdays, showers, weddings and more. Tap an occasion to see the favours.</p>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {/* The Holidays tile is left out here: the holiday band above covers it (Vee, 2026-10-27). */}
+            {occasions.filter((o) => o.slug !== "holidays").map((o, i) => (
+              <OccasionTile key={o.id} occasion={o} index={i} />
+            ))}
+          </div>
+        </Container>
+      </section>
 
       <Container className="py-14 text-center">
         <h2 className="text-3xl font-semibold">Don’t see your occasion?</h2>

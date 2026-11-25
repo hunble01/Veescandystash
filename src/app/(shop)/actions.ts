@@ -118,3 +118,24 @@ export async function submitContact(data: FormData): Promise<FormResult> {
   );
   return { status };
 }
+
+// "Request a candy" box on Build Your Stash (Vee, 2026-11-13). Lands in the
+// Studio's Messages inbox and her email. Name and email are optional.
+export async function submitCandyRequest(data: FormData): Promise<FormResult> {
+  if (isBot(data)) return { status: "sent" };
+  const v = readForm(data, ["candy", "name", "email"] as const);
+  const errors: Errors = {};
+  if (!v.candy) errors.candy = "Which candy would you like?";
+  else if (v.candy.length > 500) errors.candy = "Please keep it shorter.";
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = "Please check your email, or leave it empty.";
+  if (v.name.length > 100) errors.name = "Please keep it shorter.";
+  if (Object.keys(errors).length) return { status: "invalid", errors };
+
+  const name = v.name || "Someone";
+  const status = await deliver(
+    { _type: "contactMessage", handled: false, createdAt: new Date().toISOString(), name: `🍬 Candy request from ${name}`, email: v.email, message: v.candy },
+    "messages",
+    () => notifyOwner(`🍬 Candy request: ${v.candy.slice(0, 60)}`, [["Candy", v.candy], ["Name", v.name], ["Email", v.email]], v.email || undefined),
+  );
+  return { status };
+}

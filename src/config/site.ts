@@ -14,17 +14,26 @@ export const site = {
   // to null to show the labelled placeholder. We never draw our own logo.
   logo: { src: "/logo.png", width: 320, height: 320 } as { src: string; width: number; height: number } | null,
 
-  // Top teal bar. announcementHref makes it a link. Grand-opening code for now
-  // (Vee, 2026-11-09). The advent calendar one, to switch back after:
-  //   "🎄 NEW: the Christmas Advent Calendar, 24 days of candy surprises!" → "/shop/christmas-advent-calendar"
-  announcement: "🎉 Grand opening! 10% off everything for 1 week with code WELCOME10" as string | null,
-  announcementHref: "/build-your-stash" as string | null,
-  // Shown instead of the bar above once launchOffer.endsAt has passed
-  // (Vee, 2026-11-10: promote the advent calendar more). null = keep the bar.
-  announcementAfterLaunch: {
-    text: "🎄 NEW: the Christmas Advent Calendar, 24 days of candy surprises!",
-    href: "/shop/christmas-advent-calendar",
-  } as { text: string; href: string } | null,
+  // Top teal bar. announcementHref makes it a link (Vee, 2026-11-22).
+  announcement: "🎄 NEW: our Christmas Advent Calendar!" as string | null,
+  announcementHref: "/shop/christmas-advent-calendar" as string | null,
+  // Shown instead of the bar above once launchOffer.endsAt has passed.
+  // null = keep the bar.
+  announcementAfterLaunch: null as { text: string; href: string } | null,
+
+  // Pop-up news box (Vee, 2026-11-24). Shown once per visitor, until endsAt.
+  // Change the id when you change the message so everyone sees the new one.
+  // null = no pop-up.
+  popup: {
+    id: "black-friday-2026",
+    eyebrow: "🖤 Black Friday",
+    title: "Sales coming soon!",
+    subtitle: "Stay tuned",
+    text: "Something sweet is on the way. Check back soon for our Black Friday deals.",
+    cta: "Shop now",
+    href: "/build-your-stash",
+    endsAt: "2026-11-27T00:00:00-05:00", // hides when Black Friday starts
+  } as { id: string; eyebrow: string; title: string; subtitle?: string; text?: string; cta: string; href: string; endsAt: string } | null,
 
   // Holiday shown first and bigger (a wide card) in the holiday section
   // (Vee, 2026-11-10: Christmas is coming up). Change the slug for the next
@@ -163,11 +172,8 @@ export const site = {
   // needed, code WELCOME10 in the pop-up". Anyone can use it, on any order,
   // until endsAt; after that the code stops working and the pop-up hides
   // itself. Set endsAt to one week after ordering opens. null = switched off.
-  launchOffer: {
-    code: "WELCOME10",
-    percent: 10,
-    endsAt: "2026-11-17T00:00:00-05:00", // through Sunday Nov 16 if we open Nov 10
-  } as { code: string; percent: number; endsAt: string } | null,
+  // Switched off (Vee, 2026-11-22). Was: code WELCOME10, 10% off.
+  launchOffer: null as { code: string; percent: number; endsAt: string } | null,
 
   // Products hidden from the whole site (Vee, 2026-11-05: "take out ready
   // made mixes"). Remove a slug here to bring that product back.

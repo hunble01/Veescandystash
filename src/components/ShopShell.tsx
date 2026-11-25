@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { Footer } from "./Footer";
 import { Header, HeaderFallback } from "./Header";
 import { RevealObserver } from "./RevealObserver";
+import { NewsPopup } from "./NewsPopup";
 import { WelcomePopup } from "./WelcomePopup";
 import { site } from "@/config/site";
 
@@ -25,6 +26,10 @@ export function ShopShell({ children }: { children: ReactNode }) {
       {site.launchOffer ? (
         <Suspense fallback={null}>
           <WelcomePopup code={site.launchOffer.code} percent={site.launchOffer.percent} endsAt={site.launchOffer.endsAt} />
+        </Suspense>
+      ) : site.popup ? (
+        <Suspense fallback={null}>
+          <NewsPopup {...site.popup} />
         </Suspense>
       ) : null}
     </div>

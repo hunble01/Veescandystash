@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { StashBuilder } from "./StashBuilder";
 import { BuildHeader } from "./BuildHeader";
+import { CandyRequest } from "./CandyRequest";
 import { PromoNudge } from "@/components/PromoNudge";
 import { ButtonLink, Container } from "@/components/ui";
 import { getCandies, getProducts } from "@/lib/catalog";
@@ -37,6 +38,7 @@ export default async function BuildYourStashPage() {
             <ButtonLink href="/custom-orders" className="mt-8">Request a custom bag</ButtonLink>
           </div>
         )}
+        <CandyRequest />
       </Container>
     </>
   );
