@@ -52,6 +52,7 @@ export const site = {
   // Products not listed show the draft "candy may vary" line.
   whatsInside: {
     "stocking-stuffer": "A variety of magical Christmas exotic candies.", // Vee, 2026-11-26
+    "vees-mix": "A variety of Vee’s favourite candies.", // Vee, 2026-11-26
   } as Record<string, string>,
 
   // Holiday shown first and bigger (a wide card) in the holiday section

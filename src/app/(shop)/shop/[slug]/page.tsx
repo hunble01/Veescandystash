@@ -110,7 +110,8 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
                 </Detail>
                 <Detail term="Ready in">{product.prepTime ?? site.fulfilment.pickupDays.regular}</Detail>
                 <Detail term="Packaging">
-                  Packed in a candy bag finished with a Vee’s Candy Stash sticker. <DraftMark />
+                  {/* Vee approved this wording, 2026-11-26 */}
+                  Packed in a candy bag finished with a Vee’s Candy Stash sticker.
                 </Detail>
               </>
             )}
