@@ -10,6 +10,7 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { bagPhoto } from "@/data/bagPhotos";
 import { cart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
+import { Price } from "@/components/Price";
 import { MAX_PICKS } from "@/lib/limits";
 import type { CandyOption, Product } from "@/lib/types";
 
@@ -57,7 +58,9 @@ function Photo({ src, alt, label, accent, round = false }: { src: string | null;
 // Picks can repeat a candy: a 6-pick bag can be six of one candy, or three
 // and three. The "Your bag" tray at the top lists them for editing before
 // they go in the cart.
-export function StashBuilder({ product, candies, orderingOpen }: { product: Product; candies: CandyOption[]; orderingOpen: boolean }) {
+// veesMix: shown as one more card after the sizes; it opens its own page,
+// where the customer picks 0.5 or 1 lb (Vee, 2026-11-26).
+export function StashBuilder({ product, candies, orderingOpen, veesMix }: { product: Product; candies: CandyOption[]; orderingOpen: boolean; veesMix?: Product }) {
   const sizes = product.sizes.filter((s) => s.active);
   const router = useRouter();
   const pathname = usePathname();
@@ -97,6 +100,8 @@ export function StashBuilder({ product, candies, orderingOpen }: { product: Prod
   const bag = [...new Set(picked)].map((id) => candies.find((c) => c.id === id)).filter((c) => c != null);
   const unitPriceCents =
     size?.priceCents != null ? size.priceCents + picked.reduce((n, id) => n + (candies.find((c) => c.id === id)?.extraChargeCents ?? 0), 0) : null;
+  // Regular price of this bag while a sale runs (site.sale).
+  const wasUnitCents = size?.wasPriceCents != null && unitPriceCents != null ? unitPriceCents - size.priceCents! + size.wasPriceCents : null;
   const canBuy = orderingOpen && unitPriceCents != null && picked.length > 0;
   const buyLabel = !orderingOpen || unitPriceCents == null ? "Online ordering coming soon" : picked.length === 0 ? "Pick a candy to start" : "Add to cart";
   const pickedLabel = limit != null ? `${picked.length} of ${limit} picked` : `${picked.length} picked`;
@@ -136,6 +141,7 @@ export function StashBuilder({ product, candies, orderingOpen }: { product: Prod
       sizeId: size.id,
       sizeLabel: size.label,
       unitPriceCents,
+      ...(wasUnitCents != null ? { wasUnitPriceCents: wasUnitCents } : {}),
       candies: picked.map((id) => {
         const c = candies.find((x) => x.id === id);
         return { id, name: c?.name ?? "Candy", ...(c?.extraChargeCents ? { extraCents: c.extraChargeCents } : {}) };
@@ -168,13 +174,14 @@ export function StashBuilder({ product, candies, orderingOpen }: { product: Prod
                 {/* Price beside the size (Vee, 2026-11-04). */}
                 <span className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 px-2">
                   <span className="font-display text-2xl">{s.label}</span>
-                  <span className="font-display text-xl text-orange">{formatPrice(s.priceCents)}</span>
+                  <Price cents={s.priceCents} was={s.wasPriceCents} className="font-display text-xl text-orange" />
                 </span>
                 <span className="px-2 pb-2 text-sm font-semibold text-ink-soft">
                   {s.pickAllowance != null ? `Pick up to ${s.pickAllowance} candies` : "Pick as many as you like"}
                 </span>
               </label>
             ))}
+            {veesMix && <VeesMixCard product={veesMix} />}
           </div>
         </fieldset>
       )}
@@ -190,7 +197,7 @@ export function StashBuilder({ product, candies, orderingOpen }: { product: Prod
                   <span className="block font-sans text-sm font-extrabold tracking-wide text-ink-soft uppercase">Your bag</span>
                   <span className="text-3xl">{size.label}</span>
                 </h2>
-                <p className="text-sm font-semibold text-ink-soft">{formatPrice(unitPriceCents)}</p>
+                <p className="text-sm font-semibold text-ink-soft"><Price cents={unitPriceCents} was={wasUnitCents} /></p>
               </div>
               <Button type="button" variant="secondary" onClick={changeBag} className="min-h-11 px-5">
                 ← Change bag
@@ -353,5 +360,29 @@ export function StashBuilder({ product, candies, orderingOpen }: { product: Prod
         </>
       )}
     </div>
+  );
+}
+
+// Vee's Mix card in the bag list: same look as a size, links to its page.
+function VeesMixCard({ product }: { product: Product }) {
+  const sizes = product.sizes.filter((s) => s.active && s.priceCents != null);
+  if (sizes.length === 0) return null;
+  const cheapest = sizes.reduce((a, s) => (s.priceCents! < a.priceCents! ? s : a), sizes[0]);
+  const photo = product.photos[0] ?? bagPhoto(cheapest.label) ?? cheapest.photo;
+  return (
+    <Link href={`/shop/${product.slug}`} className={`${choiceCard} hover:border-ink hover:shadow-[var(--shadow-pop)] focus-visible:outline-3 focus-visible:outline-teal`}>
+      <span className="absolute top-3 left-3 z-10 -rotate-3 rounded-full border-2 border-ink bg-pink px-2.5 py-0.5 text-xs font-extrabold tracking-wide text-white uppercase">
+        Vee picks
+      </span>
+      {photo ? <Photo src={photo} alt={`${product.name} bag of candy`} label="" accent="orange" /> : <BagIllustration scale={0} label={product.name} />}
+      <span className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 px-2">
+        <span className="font-display text-2xl">{product.name}</span>
+        <span className="font-display text-xl text-orange">
+          {sizes.length > 1 && <span className="font-sans text-sm font-bold text-ink-soft">From </span>}
+          <Price cents={cheapest.priceCents} was={cheapest.wasPriceCents} className="font-display text-xl text-orange" />
+        </span>
+      </span>
+      <span className="px-2 pb-2 text-sm font-semibold text-ink-soft">{product.summary}</span>
+    </Link>
   );
 }

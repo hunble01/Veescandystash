@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui";
 import { MAX_QTY, cart } from "@/lib/cart";
-import { formatPrice } from "@/lib/format";
+import { Price } from "@/components/Price";
 import type { Product } from "@/lib/types";
 
 // orderingOpen comes from the server (lib/readiness.ts): Stripe connected,
@@ -15,6 +15,7 @@ export function ProductOptions({ product, orderingOpen }: { product: Product; or
   const [qty, setQty] = useState(1);
   const size = sizes.find((s) => s.id === sizeId);
   const total = size?.priceCents != null ? size.priceCents * qty : null;
+  const wasTotal = size?.wasPriceCents != null ? size.wasPriceCents * qty : null;
   const soldOut = product.stockStatus === "sold_out";
   const canBuy = orderingOpen && size?.priceCents != null && !soldOut;
   const [added, setAdded] = useState(0);
@@ -29,6 +30,7 @@ export function ProductOptions({ product, orderingOpen }: { product: Product; or
         sizeId: size.id,
         sizeLabel: size.label,
         unitPriceCents: size.priceCents,
+        ...(size.wasPriceCents != null ? { wasUnitPriceCents: size.wasPriceCents } : {}),
         accent: product.accent,
       },
       qty,
@@ -66,7 +68,7 @@ export function ProductOptions({ product, orderingOpen }: { product: Product; or
         </div>
         <div>
           <p className="text-sm text-ink-soft">Total</p>
-          <p className="font-display text-2xl text-orange-deep">{formatPrice(total)}</p>
+          <p><Price cents={total} was={wasTotal} className="font-display text-2xl text-orange-deep" /></p>
         </div>
       </div>
 

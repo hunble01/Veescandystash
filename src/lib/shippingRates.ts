@@ -44,7 +44,7 @@ export function shippingPriceText(rates: ShippingRates): string {
   return parts.join(" ") + free;
 }
 
-/** e.g. "Regular pickup is free and ready in 3–5 days, or choose Express pickup ($3) and it's ready in 1–2 days." */
+/** e.g. "Regular pickup is free and ready in 2–3 days, or choose Express pickup ($3) and it's ready in 1–2 days." */
 export function pickupOptionsText(rates: ShippingRates): string {
   const d = site.fulfilment.pickupDays;
   return rates.expressPickupCents != null

@@ -6,7 +6,7 @@ import { CandyCaneStripe, Snowfall } from "@/components/ChristmasDecor";
 import { ButtonLink, Container } from "@/components/ui";
 import { site } from "@/config/site";
 import { getProducts } from "@/lib/catalog";
-import { formatPrice } from "@/lib/format";
+import { Price } from "@/components/Price";
 
 // Big seasonal promo on the home page (Vee, 2026-11-04: the Christmas advent
 // calendar). Driven by `site.promo`; hidden when that's null or the product
@@ -45,7 +45,7 @@ export async function HomePromo() {
         </div>
 
         <div className="text-center lg:text-left">
-          <p className="text-sm font-extrabold tracking-[0.18em] text-holiday-gold uppercase">🎄 {promo.eyebrow}</p>
+          <p className="text-sm font-extrabold tracking-[0.18em] text-holiday-gold uppercase">{size?.wasPriceCents != null ? "🖤 Black Friday deal" : `🎄 ${promo.eyebrow}`}</p>
           <h2 id="promo-title" className="mt-3 text-[clamp(2.3rem,7vw,3.75rem)] text-white [text-shadow:3px_3px_0_var(--color-holiday-red-deep)]">
             {product.name}
           </h2>
@@ -57,9 +57,7 @@ export async function HomePromo() {
           <p className="mx-auto mt-4 max-w-md text-lg font-semibold text-white/90 lg:mx-0">{product.description}</p>
           {size && (
             <p className="mt-6 flex items-baseline justify-center gap-3 lg:justify-start">
-              <span className="font-display text-5xl text-holiday-gold" style={{ textShadow: "2px 3px 0 var(--color-ink)" } as CSSProperties}>
-                {formatPrice(size.priceCents)}
-              </span>
+              <Price cents={size.priceCents} was={size.wasPriceCents} onDark className="font-display text-5xl text-holiday-gold" style={{ textShadow: "2px 3px 0 var(--color-ink)" } as CSSProperties} />
               <span className="font-bold text-white/85">{size.label} of surprises</span>
             </p>
           )}

@@ -25,15 +25,34 @@ export const site = {
   // Change the id when you change the message so everyone sees the new one.
   // null = no pop-up.
   popup: {
-    id: "black-friday-2026",
+    id: "black-friday-2026-live",
     eyebrow: "🖤 Black Friday",
-    title: "Sales coming soon!",
-    subtitle: "Stay tuned",
-    text: "Something sweet is on the way. Check back soon for our Black Friday deals.",
+    title: "Black Friday sale is live!",
+    subtitle: "Ends Friday @ 11:00pm",
     cta: "Shop now",
-    href: "/build-your-stash",
-    endsAt: "2026-11-27T00:00:00-05:00", // hides when Black Friday starts
+    href: "/shop/christmas-advent-calendar",
+    endsAt: "2026-11-27T23:00:00-05:00", // hides when the sale ends (Fri 11pm)
   } as { id: string; eyebrow: string; title: string; subtitle?: string; text?: string; cta: string; href: string; endsAt: string } | null,
+
+  // Sale prices (Vee, 2026-11-26: Black Friday). While it runs, the old price
+  // shows crossed out next to the new one in red, and checkout charges the
+  // sale price. Ends by itself at endsAt; set to null to switch it off.
+  //   prices: fixed sale price in dollars, by product slug
+  //   percentOff: % off every size, by product slug (extra-candy charges stay)
+  sale: {
+    endsAt: "2026-11-27T23:00:00-05:00", // Fri Nov 27, 11pm
+    endsLabel: "Ends Friday @ 11:00pm",
+    prices: { "christmas-advent-calendar": 35 },
+    percentOff: { "build-your-own-stash": 15, "vees-mix": 15 },
+    // Top bar while the sale runs; the regular bar comes back after endsAt.
+    announcement: { text: "🖤 BLACK FRIDAY DEAL: ADVENT CALENDAR $35.00 · STOCKING STUFFER $12.00", href: "/holidays/christmas" }, // both on the Christmas page
+  } as { endsAt: string; endsLabel: string; prices: Record<string, number>; percentOff: Record<string, number>; announcement?: { text: string; href: string } } | null,
+
+  // "What's inside" on a product page, by product slug, in Vee's words.
+  // Products not listed show the draft "candy may vary" line.
+  whatsInside: {
+    "stocking-stuffer": "A variety of magical Christmas exotic candies.", // Vee, 2026-11-26
+  } as Record<string, string>,
 
   // Holiday shown first and bigger (a wide card) in the holiday section
   // (Vee, 2026-11-10: Christmas is coming up). Change the slug for the next
@@ -77,7 +96,7 @@ export const site = {
     // Pickup speeds (Vee, 2026-11-12): regular pickup is free; Express pickup
     // costs extra (Studio → 🚚 Shipping prices → Express pickup fee; this is
     // the fallback, null = no Express option).
-    pickupDays: { regular: "3–5 days", express: "1–2 days" },
+    pickupDays: { regular: "2–3 days", express: "1–2 days" },
     expressPickupFeeCents: null as number | null, // Vee, 2026-11-12: Express off for now, regular pickup only
     // Canada Post prices are looked up live for the customer's address
     // (src/lib/canadaPost.ts) from Vee's postal code in Maple. Keys and the
@@ -124,7 +143,7 @@ export const site = {
     },
     // Shown under "Delivery" in the footer (Vee, 2026-11-09). null hides it.
     footerDelivery: "Canada & worldwide" as string | null,
-    handlingTime: "Pickup orders are ready in 3–5 days" as string | null,
+    handlingTime: "Pickup orders are ready in 2–3 days" as string | null,
   },
 
   // How customers pay (Vee, 2026-11-08). "manual" = e-Transfer or cash: the

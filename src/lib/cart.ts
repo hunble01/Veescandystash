@@ -18,6 +18,7 @@ export interface CartLine {
   sizeId: string;
   sizeLabel: string;
   unitPriceCents: number;
+  wasUnitPriceCents?: number; // regular price when added during a sale (display only)
   candies?: { id: string; name: string; extraCents?: number }[]; // Build Your Stash picks (extraCents: the +$1 candies)
   qty: number;
   accent: Accent;

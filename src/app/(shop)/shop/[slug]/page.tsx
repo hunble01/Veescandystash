@@ -6,8 +6,9 @@ import { ProductGallery } from "./ProductGallery";
 import { ProductOptions } from "./ProductOptions";
 import { FavouriteButton } from "@/components/FavouriteButton";
 import { PageSkeleton } from "@/components/PageSkeleton";
+import { SaleBadge } from "@/components/SaleBanner";
 import { Container, DraftNote, Pill } from "@/components/ui";
-import { accentClasses, flavourLabel, stockLabel } from "@/lib/format";
+import { accentClasses, flavourLabel, formatPrice, stockLabel } from "@/lib/format";
 import { getProduct, getProducts } from "@/lib/catalog";
 import { checkoutOpen } from "@/lib/readiness";
 import { site } from "@/config/site";
@@ -38,6 +39,9 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
 
   const a = accentClasses[product.accent];
   const stock = stockLabel[product.stockStatus];
+  // Black Friday deal sticker while this product is on sale (site.sale).
+  const saleSizes = product.sizes.filter((s) => s.active && s.wasPriceCents != null);
+  const saleFrom = saleSizes.length ? Math.min(...saleSizes.map((s) => s.priceCents!)) : null;
 
   return (
     <Container className="py-8 sm:py-12">
@@ -65,6 +69,15 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
             <FavouriteButton productId={product.id} />
           </div>
 
+          {saleFrom != null && (
+            <div className="mt-6">
+              <SaleBadge className="text-lg sm:text-xl">
+                🖤 BLACK FRIDAY DEAL · {saleSizes.length < product.sizes.filter((s) => s.active).length ? "FROM" : "ONLY"} {formatPrice(saleFrom)}
+              </SaleBadge>
+              {site.sale?.endsLabel && <p className="mt-2 text-sm font-bold text-holiday-red">⏰ {site.sale.endsLabel}</p>}
+            </div>
+          )}
+
           <ProductOptions product={product} orderingOpen={checkoutOpen()} />
 
           <dl className="mt-10 divide-y divide-line border-y border-line">
@@ -73,9 +86,11 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
                 // Vee's own wording, 2026-11-05.
                 "A variety of candy! Each day, you get to try a new candy from my stock. Every numbered box has multiple pieces of candy in its own individually sealed bag. This is a limited-edition Christmas treat, so grab yours while they last!"
               ) : (
-                <>
-                  Candy may vary slightly depending on what’s in stock. <DraftMark />
-                </>
+                site.whatsInside[product.slug] ?? (
+                  <>
+                    Candy may vary slightly depending on what’s in stock. <DraftMark />
+                  </>
+                )
               )}
             </Detail>
             {/* The advent calendar shows only its Description (Vee, 2026-11-05) */}
@@ -93,7 +108,7 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
                     </>
                   )}
                 </Detail>
-                <Detail term="Ready in">{product.prepTime ?? <>Order timing coming soon. <DraftMark /></>}</Detail>
+                <Detail term="Ready in">{product.prepTime ?? site.fulfilment.pickupDays.regular}</Detail>
                 <Detail term="Packaging">
                   Packed in a candy bag finished with a Vee’s Candy Stash sticker. <DraftMark />
                 </Detail>
@@ -101,7 +116,7 @@ async function ProductContent({ params }: { params: PageProps<"/shop/[slug]">["p
             )}
           </dl>
 
-          {product.slug !== "christmas-advent-calendar" && (
+          {product.slug !== "christmas-advent-calendar" && !site.whatsInside[product.slug] && (
             <div className="mt-6">
               <DraftNote>The “What’s inside” wording assumes candy may vary by stock. Vee to confirm this policy.</DraftNote>
             </div>

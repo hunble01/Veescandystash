@@ -9,6 +9,7 @@ import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { accentClasses, collectionStatusLabel } from "@/lib/format";
 import { getProducts, getSeasonalCollection, getSeasonalCollections } from "@/lib/catalog";
 import { SpecialCard } from "@/components/SpecialCard";
+import { StockingStufferSpecial } from "@/components/StockingStuffers";
 import { CandyCaneStripe, ChristmasLights, Snowfall } from "@/components/ChristmasDecor";
 
 export async function generateStaticParams() {
@@ -36,9 +37,12 @@ async function HolidayContent({ params }: { params: PageProps<"/holidays/[slug]"
   const closed = holiday.status === "closed";
   // Set-price products for this holiday (e.g. the Christmas advent calendar).
   const ids = holiday.productIds ?? [];
-  const readyToOrder = ids.length ? (await getProducts()).filter((p) => ids.includes(p.id)) : [];
+  const products = await getProducts();
+  const readyToOrder = products.filter((p) => ids.includes(p.id));
   // Christmas gets snow, lights and red + green colours (Vee, 2026-11-05).
   const xmas = holiday.slug === "christmas";
+  // Christmas also shows the $12 stocking stuffer (Vee, 2026-11-26).
+  const stocking = xmas ? <StockingStufferSpecial products={products} /> : null;
 
   return (
     <>
@@ -62,7 +66,7 @@ async function HolidayContent({ params }: { params: PageProps<"/holidays/[slug]"
       </section>
       {xmas && <CandyCaneStripe />}
 
-      {readyToOrder.length > 0 && (
+      {(readyToOrder.length > 0 || stocking) && (
         <section aria-labelledby="ready-title" className={xmas ? "bg-holiday-red-soft" : "border-b-[3px] border-dashed border-ink/15"}>
           <Container className="py-14">
             <Eyebrow>Ready to order</Eyebrow>
@@ -71,11 +75,12 @@ async function HolidayContent({ params }: { params: PageProps<"/holidays/[slug]"
               {readyToOrder.map((p) => (
                 <SpecialCard key={p.id} product={p} />
               ))}
+              {stocking}
             </div>
           </Container>
         </section>
       )}
-      {xmas && readyToOrder.length > 0 && <CandyCaneStripe />}
+      {xmas && (readyToOrder.length > 0 || stocking) && <CandyCaneStripe />}
 
       <section id="order" className="scroll-mt-28">
         <Container className="py-14">

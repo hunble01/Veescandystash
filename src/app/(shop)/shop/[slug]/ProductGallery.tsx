@@ -3,12 +3,14 @@
 import Image from "next/image";
 import { useState } from "react";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { bagPhoto } from "@/data/bagPhotos";
 import type { Product } from "@/lib/types";
 
 // Product photos: one big photo and tappable thumbnails underneath. Shows the
 // labelled placeholders until the product has photos in the Studio.
 export function ProductGallery({ product }: { product: Product }) {
-  const photos = product.photos;
+  // No Studio photos yet: use the real bag photos for its sizes (e.g. Vee's Mix).
+  const photos = product.photos.length ? product.photos : product.sizes.flatMap((s) => (s.active && bagPhoto(s.label) ? [bagPhoto(s.label)!] : []));
   const [shown, setShown] = useState(0);
 
   if (photos.length === 0) {

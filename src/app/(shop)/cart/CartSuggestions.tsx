@@ -6,7 +6,8 @@ import { useState } from "react";
 import { bagPhoto } from "@/data/bagPhotos";
 import { cart, useCart } from "@/lib/cart";
 import { site } from "@/config/site";
-import { accentClasses, formatPrice } from "@/lib/format";
+import { accentClasses } from "@/lib/format";
+import { Price } from "@/components/Price";
 import { useRecentlyViewed } from "@/lib/recentlyViewed";
 import type { Product } from "@/lib/types";
 
@@ -47,7 +48,8 @@ export function CartSuggestions({ products }: { products: Product[] }) {
 function Suggestion({ product: p, recentlyViewed }: { product: Product; recentlyViewed: boolean }) {
   const [added, setAdded] = useState(false);
   const sizes = p.sizes.filter((s) => s.active && s.priceCents != null);
-  const from = Math.min(...sizes.map((s) => s.priceCents!));
+  const cheapest = sizes.reduce((a, s) => (s.priceCents! < a.priceCents! ? s : a), sizes[0]);
+  const from = cheapest.priceCents!;
   // One tap to add when there's nothing to choose; otherwise go pick options.
   const oneTap = p.type !== "builder" && sizes.length === 1 ? sizes[0] : null;
   const href = p.type === "builder" ? "/build-your-stash" : `/shop/${p.slug}`;
@@ -70,7 +72,7 @@ function Suggestion({ product: p, recentlyViewed }: { product: Product; recently
           recentlyViewed && <p className="text-xs font-extrabold tracking-wide text-teal-deep uppercase">You looked at this</p>
         )}
         <Link href={href} className="text-lg leading-tight font-extrabold hover:underline">{p.name}</Link>
-        <p className="font-bold text-ink-soft">{sizes.length > 1 ? `From ${formatPrice(from)}` : formatPrice(from)}</p>
+        <p className="font-bold text-ink-soft">{sizes.length > 1 && "From "}<Price cents={from} was={cheapest.wasPriceCents} /></p>
         <div className="mt-auto pt-3">
           {oneTap ? (
             <button
@@ -84,6 +86,7 @@ function Suggestion({ product: p, recentlyViewed }: { product: Product; recently
                   sizeId: oneTap.id,
                   sizeLabel: oneTap.label,
                   unitPriceCents: oneTap.priceCents!,
+                  ...(oneTap.wasPriceCents != null ? { wasUnitPriceCents: oneTap.wasPriceCents } : {}),
                   accent: p.accent,
                 });
                 setAdded(true);

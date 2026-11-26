@@ -12,6 +12,7 @@ export interface SizeVariant {
   weightGrams: number | null;
   pickAllowance: number | null;
   priceCents: number | null;
+  wasPriceCents?: number | null; // regular price while a sale runs (site.sale)
   photo: string | null;
   active: boolean;
 }

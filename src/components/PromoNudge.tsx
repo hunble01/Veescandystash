@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/config/site";
-import { formatPrice } from "@/lib/format";
+import { Price } from "@/components/Price";
 import type { Product } from "@/lib/types";
 
 // Small seasonal promo card (Vee, 2026-11-10: "make the advent calendar more
@@ -26,11 +26,11 @@ export function PromoNudge({ products, className = "" }: { products: Product[]; 
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-extrabold tracking-[0.15em] text-holiday-gold uppercase">🎄 Don’t forget · {promo.eyebrow}</span>
+        <span className="block text-xs font-extrabold tracking-[0.15em] text-holiday-gold uppercase">{size?.wasPriceCents != null ? "🖤 Black Friday deal" : <>🎄 Don’t forget · {promo.eyebrow}</>}</span>
         <span className="mt-1 block font-display text-2xl leading-tight sm:text-3xl">{product.name}</span>
         {promo.subtitle && <span className="mt-1 block text-sm font-semibold text-white/90">{promo.subtitle}</span>}
         <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-          {size && <span className="font-display text-2xl text-holiday-gold">{formatPrice(size.priceCents)}</span>}
+          {size && <Price cents={size.priceCents} was={size.wasPriceCents} onDark className="font-display text-2xl text-holiday-gold" />}
           <span className="font-extrabold underline-offset-4 group-hover:underline">{promo.cta} →</span>
         </span>
       </span>

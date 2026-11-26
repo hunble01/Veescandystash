@@ -12,10 +12,15 @@ import { Logo } from "./Logo";
 // by itself (checked in the browser, so the prerendered page stays the same).
 const noSubscribe = () => () => {};
 const launchOver = () => Boolean(site.launchOffer && Date.now() >= Date.parse(site.launchOffer.endsAt));
+// Sale bar (site.sale.announcement) until the sale ends, then the regular bar.
+const saleOn = () => Boolean(site.sale?.announcement && Date.now() < Date.parse(site.sale.endsAt));
+const saleConfigured = () => Boolean(site.sale?.announcement);
 function useAnnouncement() {
   const over = useSyncExternalStore(noSubscribe, launchOver, () => false);
+  const sale = useSyncExternalStore(noSubscribe, saleOn, saleConfigured);
+  if (sale && site.sale?.announcement) return { ...site.sale.announcement, sale: true };
   const after = site.announcementAfterLaunch;
-  return over && after ? { text: after.text, href: after.href } : { text: site.announcement, href: site.announcementHref };
+  return over && after ? { text: after.text, href: after.href, sale: false } : { text: site.announcement, href: site.announcementHref, sale: false };
 }
 
 // FAQ lives in the footer only (Vee, 2026-11-12).
@@ -57,9 +62,10 @@ function HeaderView({ pathname }: { pathname: string }) {
         bar.href ? (
           <Link
             href={bar.href}
-            className="group block border-b-[3px] border-ink bg-teal px-3 py-2 text-center text-base font-extrabold sm:text-lg"
+            className="group block border-b-[3px] border-ink bg-teal px-3 py-2 text-center text-sm leading-snug font-extrabold sm:text-lg"
           >
-            <span className="inline-block rounded-full border-[3px] border-ink bg-orange px-4 py-1 text-white underline-offset-4 shadow-[2px_2px_0_var(--color-ink)] [text-shadow:1px_1px_0_var(--color-ink)] group-hover:underline">
+            {/* Sale bar: red label, white writing (Vee, 2026-11-26) */}
+            <span className={`inline-block rounded-2xl border-[3px] border-ink px-3 py-1 text-white underline-offset-4 sm:rounded-full sm:px-4 shadow-[2px_2px_0_var(--color-ink)] [text-shadow:1px_1px_0_var(--color-ink)] group-hover:underline ${bar.sale ? "bg-holiday-red" : "bg-orange"}`}>
               {bar.text} <span aria-hidden>→</span>
             </span>
           </Link>

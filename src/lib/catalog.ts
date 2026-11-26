@@ -48,13 +48,33 @@ const CANDIES = `*[_type == "candyOption"] | order(coalesce(sortOrder, 999) asc,
 
 const FAQ = `*[_type == "faqItem"] | order(coalesce(sortOrder, 999) asc){ question, answer, topic, links }`;
 
+// Sale prices from site.sale. Every page and the checkout read products from
+// here, so the price shown and the price charged always match.
+function withSale(products: Product[], now = Date.now()): Product[] {
+  const sale = site.sale;
+  if (!sale || now >= Date.parse(sale.endsAt)) return products;
+  return products.map((p) => {
+    const fixed = sale.prices[p.slug];
+    const pct = sale.percentOff[p.slug];
+    if (fixed == null && !pct) return p;
+    return {
+      ...p,
+      sizes: p.sizes.map((s) => {
+        if (s.priceCents == null) return s;
+        const saleCents = fixed != null ? Math.round(fixed * 100) : Math.round(s.priceCents * (1 - pct / 100));
+        return saleCents < s.priceCents ? { ...s, priceCents: saleCents, wasPriceCents: s.priceCents } : s;
+      }),
+    };
+  });
+}
+
 export async function getProducts(): Promise<Product[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("minutes"); // sale prices end within a few minutes of site.sale.endsAt
   const shown = (p: { slug: string }) => !site.hiddenProductSlugs.includes(p.slug);
-  if (!readClient) return localProducts.filter((p) => p.active && shown(p));
+  if (!readClient) return withSale(localProducts.filter((p) => p.active && shown(p)));
   const docs = (await readClient.fetch<SanityProduct[]>(PRODUCTS)).filter(shown);
-  return docs.map((d) => ({
+  return withSale(docs.map((d) => ({
     ...d,
     sizes: (d.sizes ?? []).map((s) => ({
       id: s.id,
@@ -65,7 +85,7 @@ export async function getProducts(): Promise<Product[]> {
       photo: s.photo ?? null,
       active: s.active !== false,
     })),
-  }));
+  })));
 }
 
 export async function getProduct(slug: string) {

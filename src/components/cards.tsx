@@ -4,6 +4,7 @@ import { GummyBear, JellyBean, Lollipop, PeachRing, SourBelt, WrappedCandy, cand
 import { accentClasses, collectionStatusLabel, darkAccents, flavourLabel, priceFrom, stockLabel } from "@/lib/format";
 import type { Occasion, Product, SeasonalCollection } from "@/lib/types";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
+import { Price } from "./Price";
 import { Pill } from "./ui";
 
 export function productHref(p: Product) {
@@ -59,7 +60,7 @@ export function ProductCard({ product, style }: { product: Product; style?: CSSP
           <h3 className="text-2xl">{product.name}</h3>
           <p className="mt-1 font-medium text-ink-soft">{product.summary}</p>
           <div className="mt-5 flex flex-col gap-3">
-            <span className="text-sm font-bold text-ink-soft">{priceFrom(product)}</span>
+            <PriceFrom product={product} />
             <span className="inline-flex items-center justify-center gap-1 rounded-full border-2 border-ink bg-orange px-4 py-2.5 text-sm font-extrabold transition group-hover:bg-pink">
               {product.type === "builder" ? "Start building" : "Choose options"}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
@@ -164,5 +165,18 @@ export function SeasonalCard({ collection, index = 0, featured = false }: { coll
         {collection.orderCutoff ? `Order by ${collection.orderCutoff} · ` : ""}See themes <span aria-hidden>→</span>
       </p>
     </Link>
+  );
+}
+
+// "From $X", with the regular price crossed out during a sale (site.sale).
+function PriceFrom({ product }: { product: Product }) {
+  const sizes = product.sizes.filter((s) => s.active && s.priceCents !== null);
+  if (!sizes.length) return <span className="text-sm font-bold text-ink-soft">{priceFrom(product)}</span>;
+  const cheapest = sizes.reduce((a, s) => (s.priceCents! < a.priceCents! ? s : a), sizes[0]);
+  return (
+    <span className="text-sm font-bold text-ink-soft">
+      {sizes.length > 1 && "From "}
+      <Price cents={cheapest.priceCents} was={cheapest.wasPriceCents} />
+    </span>
   );
 }

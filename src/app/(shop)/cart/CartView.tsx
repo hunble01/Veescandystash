@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { GummyBear, candyColours as k } from "@/components/Candies";
+import { Price } from "@/components/Price";
 import { PromoCode } from "@/components/PromoCode";
 import { Button, ButtonLink } from "@/components/ui";
 import { bagPhoto } from "@/data/bagPhotos";
@@ -89,7 +90,7 @@ export function CartView({
                       <p className="mt-1 text-sm font-bold text-pink-deep">Extra candy: {describeExtras(l.candies)}</p>
                     )}
                   </div>
-                  <p className="font-extrabold">{formatPrice(l.unitPriceCents * l.qty)}</p>
+                  <p className="text-right font-extrabold"><Price cents={l.unitPriceCents * l.qty} was={l.wasUnitPriceCents != null ? l.wasUnitPriceCents * l.qty : null} /></p>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <div role="group" aria-label={`Quantity of ${l.productName}`} className="flex items-center rounded-full border-[3px] border-ink/80 bg-white">
