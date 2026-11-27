@@ -24,6 +24,7 @@ const ids = [
   "mccormicks-sour-green-apple",
   "sour-cherry-cola",
   "strawberry-bon-bons",
+  "blue-raspberry-bon-bons", // Vee, 2026-11-26
 ];
 
 // Vee's "new candy" folder (2026-11-13). Saved as <candy id>-2.webp so

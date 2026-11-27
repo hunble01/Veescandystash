@@ -16,8 +16,6 @@ const draft = (id: string, name: string, category: CandyOption["category"], vega
   inStock: null,
   extraChargeCents: null,
 });
-// +$1.00 per pick (Vee, 2026-11-09).
-const plus1 = (c: CandyOption): CandyOption => ({ ...c, extraChargeCents: 100 });
 
 export const candies: CandyOption[] = [
   draft("allan-candy-sour-watermelon", "Allan Candy Sour Watermelon", "sour"),
@@ -33,7 +31,8 @@ export const candies: CandyOption[] = [
   draft("koala-sour-juice-berries", "Koala Sour Juice Berries", "sour"),
   draft("kervan-blue-raspberry-rings", "Kervan Blue Raspberry Rings", "sweet"),
   draft("disco-crunchy-asteroids", "Disco Crunchy Asteroids", "sweet"),
-  plus1(draft("strawberry-bon-bons", "Strawberry Bon Bons", "sweet")),
+  draft("strawberry-bon-bons", "Strawberry Bon Bons", "sweet"), // +$1 removed (Vee, 2026-11-26)
+  draft("blue-raspberry-bon-bons", "Blue Raspberry Bon Bons", "sweet"), // Vee, 2026-11-26
   draft("gustafs-blue-raspberry-lace", "Gustaf's Blue Raspberry Lace", "sweet"),
   draft("huer-bubblegum-bottles-gummies", "Huer Bubblegum Bottles Gummies", "sweet"),
   draft("kervan-gummi-worms", "Kervan Gummi Worms", "sweet"),
