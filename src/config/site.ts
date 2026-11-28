@@ -24,29 +24,15 @@ export const site = {
   // Pop-up news box (Vee, 2026-11-24). Shown once per visitor, until endsAt.
   // Change the id when you change the message so everyone sees the new one.
   // null = no pop-up.
-  popup: {
-    id: "black-friday-2026-live",
-    eyebrow: "🖤 Black Friday",
-    title: "Black Friday sale is live!",
-    subtitle: "Ends Friday @ 11:00pm",
-    cta: "Shop now",
-    href: "/shop/christmas-advent-calendar",
-    endsAt: "2026-11-27T23:00:00-05:00", // hides when the sale ends (Fri 11pm)
-  } as { id: string; eyebrow: string; title: string; subtitle?: string; text?: string; cta: string; href: string; endsAt: string } | null,
+  popup: null as { id: string; eyebrow: string; title: string; subtitle?: string; text?: string; cta: string; href: string; endsAt: string } | null,
 
   // Sale prices (Vee, 2026-11-26: Black Friday). While it runs, the old price
   // shows crossed out next to the new one in red, and checkout charges the
   // sale price. Ends by itself at endsAt; set to null to switch it off.
   //   prices: fixed sale price in dollars, by product slug
   //   percentOff: % off every size, by product slug (extra-candy charges stay)
-  sale: {
-    endsAt: "2026-11-27T23:00:00-05:00", // Fri Nov 27, 11pm
-    endsLabel: "Ends Friday @ 11:00pm",
-    prices: { "christmas-advent-calendar": 35 },
-    percentOff: { "build-your-own-stash": 15, "vees-mix": 15 },
-    // Top bar while the sale runs; the regular bar comes back after endsAt.
-    announcement: { text: "🖤 BLACK FRIDAY DEAL: ADVENT CALENDAR $35.00 · STOCKING STUFFER $12.00", href: "/holidays/christmas" }, // both on the Christmas page
-  } as { endsAt: string; endsLabel: string; prices: Record<string, number>; percentOff: Record<string, number>; announcement?: { text: string; href: string } } | null,
+  // Black Friday 2026 ended Fri Nov 27, 11pm (Vee: "the deal is over").
+  sale: null as { endsAt: string; endsLabel: string; prices: Record<string, number>; percentOff: Record<string, number>; announcement?: { text: string; href: string } } | null,
 
   // "What's inside" on a product page, by product slug, in Vee's words.
   // Products not listed show the draft "candy may vary" line.
