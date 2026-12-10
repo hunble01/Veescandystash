@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BagStyles } from "@/components/BagStyles";
 import { OccasionTile } from "@/components/cards";
 import { HolidayBand } from "@/components/HolidayBand";
 import { FunTitle } from "@/components/FunTitle";
@@ -31,6 +32,9 @@ export default async function OccasionsPage() {
 
       {/* Holidays first, then occasions (Vee, 2026-11-24). */}
       <HolidayBand collections={seasonalCollections} title="Holiday stashes." intro="We have themes planned for every holiday, ready for you to order. Tap a holiday to see them." />
+
+      {/* Bag-style pictures between holidays and occasions (Vee, 2026-12-09). */}
+      <BagStyles />
 
       <section aria-labelledby="occasions-title">
         <Container className="pt-14 pb-4">

@@ -213,7 +213,7 @@ export const seasonalCollections: SeasonalCollection[] = [
       { name: "Hello 2027", description: "Candy in your party colours with a “2027” tag. Sealed with a gold ribbon." },
     ],
     accent: "gold",
-    status: "coming_soon",
+    status: "available_now",
     orderCutoff: null,
     active: true,
   },

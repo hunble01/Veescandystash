@@ -15,8 +15,9 @@ export const site = {
   logo: { src: "/logo.png", width: 320, height: 320 } as { src: string; width: number; height: number } | null,
 
   // Top teal bar. announcementHref makes it a link (Vee, 2026-11-22).
-  announcement: "🎄 NEW: our Christmas Advent Calendar!" as string | null,
-  announcementHref: "/shop/christmas-advent-calendar" as string | null,
+  // Advent calendar bar removed 2026-12-09 (Vee: past December 1st).
+  announcement: null as string | null,
+  announcementHref: null as string | null,
   // Shown instead of the bar above once launchOffer.endsAt has passed.
   // null = keep the bar.
   announcementAfterLaunch: null as { text: string; href: string } | null,
@@ -48,14 +49,25 @@ export const site = {
 
   // Big promo on the home page, under the ribbons. Points at a product in
   // Sanity by its slug; set to null to hide it (e.g. after Christmas).
-  promo: {
-    productSlug: "christmas-advent-calendar",
-    href: "/shop/christmas-advent-calendar",
-    eyebrow: "New for Christmas",
-    cta: "Advent Calendar",
-    // Line under the name, also on the product page (Vee, 2026-11-05).
-    subtitle: "Get yours before December 1st to start the countdown!",
-  } as { productSlug: string; href: string; eyebrow: string; cta: string; subtitle?: string } | null,
+  // Advent calendar promo removed 2026-12-09 (Vee: past December 1st; it
+  // stays on the Christmas holiday page only). Was:
+  //   { productSlug: "christmas-advent-calendar", href: "/shop/christmas-advent-calendar",
+  //     eyebrow: "New for Christmas", cta: "Advent Calendar",
+  //     subtitle: "Get yours before December 1st to start the countdown!" }
+  promo: null as { productSlug: string; href: string; eyebrow: string; cta: string; subtitle?: string } | null,
+
+  // "Bag styles" pictures on the Occasions page, between the holidays and the
+  // occasions (Vee, 2026-12-09). PLACEHOLDERS until Vee sends her 3 photos:
+  // put each in /public/bag-styles/ and set `photo` to its path, e.g.
+  // "/bag-styles/ribbon.jpg". Fill in name and blurb in Vee's words.
+  // photo: null shows a "Photo coming soon" frame. Set the list to [] to hide the section.
+  // Line above the pictures (Vee, 2026-12-09).
+  bagStylesIntro: "Each bag can be finished with a different ribbon, label or sticker, and coloured bags are available too. Other bags are available upon request.",
+  bagStyles: [
+    { name: "Triangle clear bag", blurb: null, photo: "/bag-styles/triangle-clear-bag.webp" },
+    { name: "Clear stand-up bag with gold bottom", blurb: null, photo: "/bag-styles/clear-stand-up-bag.webp" },
+    { name: "Clear baggie", blurb: null, photo: "/bag-styles/clear-baggie.webp" },
+  ] as { name: string; blurb: string | null; photo: string | null }[],
 
   contact: {
     email: "contact@veescandystash.ca" as string | null,
@@ -170,9 +182,10 @@ export const site = {
   // create an account we email them this code, and it takes the % off their
   // FIRST order when typed in the cart (checked on the server). Set
   // welcomeDiscountPercent to null to switch the whole offer off.
-  // Paused during the grand-opening offer below (Vee, 2026-11-09); set back to 5 after.
-  welcomeDiscountPercent: null as number | null,
-  welcomeCode: "5OFF!",
+  // Back on at 10% (Vee, 2026-12-09: "every time someone creates an account
+  // give them a 10% discount code, and a pop-up saying 10% off"). Was 5% / 5OFF!.
+  welcomeDiscountPercent: 10 as number | null,
+  welcomeCode: "SWEET10",
 
   // Grand-opening special (Vee, 2026-11-09): "10% off, 1 week, no account
   // needed, code WELCOME10 in the pop-up". Anyone can use it, on any order,

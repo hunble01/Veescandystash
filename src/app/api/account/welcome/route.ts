@@ -23,5 +23,8 @@ export async function POST() {
 
   const ok = await sendWelcomeCode(customer.email, customer.firstName, site.welcomeCode, percent);
   if (ok) await clerk.users.updateUserMetadata(customer.id, { privateMetadata: { welcomeCodeSent: new Date().toISOString() } });
-  return Response.json({ sent: ok });
+  // The code also shows on screen, but only right after the account was made
+  // (Vee, 2026-12-09: never when someone just opens the website).
+  const justJoined = Date.now() - user.createdAt < 60 * 60 * 1000;
+  return Response.json(justJoined ? { sent: ok, code: site.welcomeCode, percent } : { sent: ok });
 }

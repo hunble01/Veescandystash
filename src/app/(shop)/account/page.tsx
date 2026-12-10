@@ -4,6 +4,8 @@ import Loading from "@/app/(shop)/account/loading";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ProductCard } from "@/components/cards";
+import { WelcomeCode } from "@/components/WelcomeCode";
+import { site } from "@/config/site";
 import {
   EmptyState,
   Icon,
@@ -62,6 +64,15 @@ async function AccountOverviewContent() {
         </h1>
         <p className="mt-3 font-medium text-ink-soft">Here’s everything in your stash: orders, custom requests and favourites.</p>
       </div>
+
+      {/* Welcome code until the first order (Vee, 2026-12-09). */}
+      {site.welcomeDiscountPercent && orders.length === 0 && (
+        <section aria-labelledby="welcome-gift" className="rounded-[var(--radius-card)] border-[3px] border-ink bg-orange-soft px-5 py-6 text-center shadow-[var(--shadow-pop)]">
+          <p className="text-sm font-extrabold tracking-[0.18em] text-pink-deep uppercase">Your welcome gift</p>
+          <h2 id="welcome-gift" className="mt-1 mb-4 text-3xl">{site.welcomeDiscountPercent}% off your first order</h2>
+          <WelcomeCode code={site.welcomeCode} percent={site.welcomeDiscountPercent} />
+        </section>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatTile href="/account/orders" icon="bag" label="Orders" value={orders.length} color="bg-orange-soft" />

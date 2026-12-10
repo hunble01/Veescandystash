@@ -4,6 +4,7 @@ import { Header, HeaderFallback } from "./Header";
 import { RevealObserver } from "./RevealObserver";
 import { NewsPopup } from "./NewsPopup";
 import { WelcomePopup } from "./WelcomePopup";
+import { AccountWelcomePopup } from "./AccountWelcomePopup";
 import { site } from "@/config/site";
 
 // Storefront chrome: header, footer, grain + dot background, scroll reveals.
@@ -30,6 +31,13 @@ export function ShopShell({ children }: { children: ReactNode }) {
       ) : site.popup ? (
         <Suspense fallback={null}>
           <NewsPopup {...site.popup} />
+        </Suspense>
+      ) : null}
+      {site.welcomeDiscountPercent ? (
+        // Always on, so new accounts always get their code (email + on screen);
+        // its "create an account" pop-up waits while another pop-up is running.
+        <Suspense fallback={null}>
+          <AccountWelcomePopup percent={site.welcomeDiscountPercent} invite={!site.launchOffer && !site.popup} />
         </Suspense>
       ) : null}
     </div>
