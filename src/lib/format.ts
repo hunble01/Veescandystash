@@ -16,7 +16,7 @@ export const priceFrom = (product: Product) => {
 export const stockLabel: Record<StockStatus, string | null> = {
   in_stock: "In stock",
   low_stock: "Almost gone",
-  sold_out: "Sold out",
+  sold_out: "Out of stock",
   unknown: null,
 };
 

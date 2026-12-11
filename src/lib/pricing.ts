@@ -39,7 +39,7 @@ export async function priceLines(lines: unknown): Promise<PricedLine[]> {
     const size = product?.sizes.find((s) => s.id === line.sizeId && s.active);
     const qty = Number(line?.qty);
     if (!product || !size) throw new OrderProblem("Something in your cart is no longer available. Please remove it and try again.", 409);
-    if (product.stockStatus === "sold_out") throw new OrderProblem(`${product.name} is sold out.`, 409);
+    if (product.stockStatus === "sold_out") throw new OrderProblem(`${product.name} is out of stock.`, 409);
     if (size.priceCents == null) throw new OrderProblem(`${product.name} (${size.label}) isn’t for sale yet.`, 409);
     if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) throw new OrderProblem("Please check the quantities in your cart.");
 

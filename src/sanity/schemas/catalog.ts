@@ -119,7 +119,7 @@ export const product = defineType({
           { title: "Don’t show", value: "unknown" },
           { title: "In stock", value: "in_stock" },
           { title: "Almost gone", value: "low_stock" },
-          { title: "Sold out", value: "sold_out" },
+          { title: "Out of stock", value: "sold_out" },
         ],
         layout: "radio",
       },

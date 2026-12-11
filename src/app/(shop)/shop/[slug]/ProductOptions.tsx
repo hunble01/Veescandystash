@@ -74,7 +74,7 @@ export function ProductOptions({ product, orderingOpen }: { product: Product; or
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button type="button" disabled={!canBuy} onClick={addToCart} className="w-full sm:w-auto">
-          {soldOut ? "Sold out" : canBuy ? "Add to cart" : "Online ordering coming soon"}
+          {soldOut ? "Out of stock" : canBuy ? "Add to cart" : "Online ordering coming soon"}
         </Button>
         <p aria-live="polite" className="font-bold">
           {added > 0 && (

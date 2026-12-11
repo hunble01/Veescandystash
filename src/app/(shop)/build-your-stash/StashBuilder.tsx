@@ -291,13 +291,13 @@ export function StashBuilder({ product, candies, orderingOpen, veesMix }: { prod
                       type="button"
                       disabled={soldOut || full}
                       onClick={() => add(c.id)}
-                      aria-label={soldOut ? `${c.name}, sold out` : `Add ${c.name}${n > 0 ? ` (${n} in your bag)` : ""}`}
+                      aria-label={soldOut ? `${c.name}, out of stock` : `Add ${c.name}${n > 0 ? ` (${n} in your bag)` : ""}`}
                       className="flex flex-col text-left focus-visible:outline-3 focus-visible:outline-teal disabled:cursor-not-allowed"
                     >
                       <Photo round src={c.photo} alt="" label="Photo soon" accent={c.category === "sour" ? "teal" : "pink"} />
                       <span className="mt-3 px-2 text-lg leading-tight font-extrabold">{c.name}</span>
                       <span className="px-2 pb-2 text-sm font-semibold text-ink-soft">
-                        {soldOut ? "Sold out" : categoryLabel[c.category]}
+                        {soldOut ? "Out of stock" : categoryLabel[c.category]}
                         {!soldOut && c.vegan ? " · 🌱 Vegan" : ""}
                         {!soldOut && c.extraChargeCents ? ` · +${formatPrice(c.extraChargeCents)}` : ""}
                       </span>
